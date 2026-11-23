@@ -38,26 +38,26 @@ func (p *Provider) Provision(ctx caddy.Context) error {
 //		     token <token>
 //	}
 func (p *Provider) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
-	tokenSet := false
 	for d.Next() {
 		if d.NextArg() {
+			if d.Val() == "{}" {
+				return d.Err("missing token")
+			}
 			p.Provider.Token = d.Val()
-			tokenSet = true
 			if d.NextArg() {
 				return d.ArgErr()
 			}
 		}
 		for nesting := d.Nesting(); d.NextBlock(nesting); {
+			if p.Provider.Token != "" {
+				return d.Err("token already set")
+			}
 			switch d.Val() {
 			case "token":
-				if tokenSet {
-					return d.Err("token already set")
-				}
 				if !d.NextArg() {
 					return d.ArgErr()
 				}
 				p.Provider.Token = d.Val()
-				tokenSet = true
 				if d.NextArg() {
 					return d.ArgErr()
 				}
@@ -66,7 +66,7 @@ func (p *Provider) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
 			}
 		}
 	}
-	if !tokenSet || p.Provider.Token == "" || p.Provider.Token == "{}" {
+	if p.Provider.Token == "" {
 		return d.Err("missing token")
 	}
 	return nil
