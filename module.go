@@ -30,22 +30,32 @@ func (p *Provider) Provision(ctx caddy.Context) error {
 
 // UnmarshalCaddyfile sets up the DNS provider from Caddyfile tokens. Syntax:
 //
+//	desec <token>
+//
+// or
+//
 //	desec {
-//	     token <token>
+//		     token <token>
 //	}
 func (p *Provider) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
 	for d.Next() {
 		if d.NextArg() {
-			return d.ArgErr()
+			if d.Val() == "{}" {
+				return d.Err("missing token")
+			}
+			p.Provider.Token = d.Val()
+			if d.NextArg() {
+				return d.ArgErr()
+			}
 		}
 		for nesting := d.Nesting(); d.NextBlock(nesting); {
+			if p.Provider.Token != "" {
+				return d.Err("token already set")
+			}
 			switch d.Val() {
 			case "token":
 				if !d.NextArg() {
 					return d.ArgErr()
-				}
-				if p.Provider.Token != "" {
-					return d.Err("token already set")
 				}
 				p.Provider.Token = d.Val()
 				if d.NextArg() {
