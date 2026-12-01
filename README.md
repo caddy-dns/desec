@@ -53,3 +53,5 @@ tls {
    dns desec "YOUR_TOKEN"
 }
 ```
+
+[![Tests](https://github.com/SinTan1729/desec/actions/workflows/test.yml/badge.svg)](https://github.com/SinTan1729/desec/actions/workflows/test.yml)
