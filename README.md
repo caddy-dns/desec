@@ -54,4 +54,4 @@ tls {
 }
 ```
 
-[![Tests](https://github.com/SinTan1729/desec/actions/workflows/test.yml/badge.svg)](https://github.com/SinTan1729/desec/actions/workflows/test.yml)
+[![Tests](https://github.com/caddy-dns/desec/actions/workflows/test.yml/badge.svg)](https://github.com/caddy-dns/desec/actions/workflows/test.yml)
