@@ -53,3 +53,5 @@ tls {
    dns desec "YOUR_TOKEN"
 }
 ```
+
+[![Tests](https://github.com/caddy-dns/desec/actions/workflows/test.yml/badge.svg)](https://github.com/caddy-dns/desec/actions/workflows/test.yml)
